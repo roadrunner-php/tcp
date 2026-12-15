@@ -12,7 +12,7 @@ use Spiral\RoadRunner\WorkerInterface;
  *      remote_addr: non-empty-string,
  *      server: non-empty-string,
  *      uuid: non-empty-string,
- *      event: enum-string<TcpEvent>
+ *      event?: string
  * }
  *
  * @see Request
@@ -70,7 +70,6 @@ class TcpWorker implements TcpWorkerInterface
      * Creates request from received payload.
      *
      * @param RequestContext $context
-     * @psalm-suppress InaccessibleProperty
      */
     private function createRequest(string $body, array $context): Request
     {
