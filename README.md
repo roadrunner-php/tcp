@@ -14,7 +14,7 @@
 
 [![Psalm Level](https://shepherd.dev/github/roadrunner-php/tcp/level.svg)](https://shepherd.dev/github/roadrunner-php/tcp)
 [![Type Coverage](https://shepherd.dev/github/roadrunner-php/tcp/coverage.svg)](https://shepherd.dev/github/roadrunner-php/tcp)
-[![Codecov](https://codecov.io/gh/roadrunner-php/tcp/branch/4.x/graph/badge.svg)](https://codecov.io/gh/roadrunner-php/tcp)
+[![Codecov](https://codecov.io/gh/roadrunner-php/tcp/branch/4.x/graph/badge.svg)](https://app.codecov.io/gh/roadrunner-php/tcp/tree/4.x)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Froadrunner-php%2Ftcp%2F4.x)](https://dashboard.stryker-mutator.io/reports/github.com/roadrunner-php/tcp/4.x)
 
 </div>
@@ -112,8 +112,8 @@ while ($request = $tcpWorker->waitRequest()) {
 
     try {
         if ($request->getEvent() === TcpEvent::Connected) {
-            // You can close connection according your restrictions
-            if ($request->getRemoteAddress() !== '127.0.0.1') {
+            // You can close connection according your restrictions. The address includes the port: 127.0.0.1:54321
+            if (!\str_starts_with($request->getRemoteAddress(), '127.0.0.1:')) {
                 $tcpWorker->close();
                 continue;
             }
