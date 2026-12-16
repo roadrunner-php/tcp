@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.3.2](https://github.com/roadrunner-php/tcp/compare/4.3.1...4.3.2) (2026-12-16)
+
+
+### Documentation
+
+* correct the address check in the worker example ([#33](https://github.com/roadrunner-php/tcp/issues/33)) ([9dde13c](https://github.com/roadrunner-php/tcp/commit/9dde13cbe445e6f5e5435331176e17c97a62eb35))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#26](https://github.com/roadrunner-php/tcp/issues/26)) ([c7db82b](https://github.com/roadrunner-php/tcp/commit/c7db82bda562ee3f4651d98977b3a1282a292067))
+
 ## [4.3.1](https://github.com/roadrunner-php/tcp/compare/4.3.0...4.3.1) (2026-10-19)
 
 
